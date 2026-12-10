@@ -1,0 +1,417 @@
+{
+  "sector": "Metaalproductenindustrie (Bal §3.4.4)",
+  "gecontroleerdOp": "2026-12-10",
+  "labels": {
+    "las_mat": {
+      "I": "klasse I/II",
+      "III": "klasse III",
+      "IV": "klasse IV",
+      "V": "klasse V",
+      "VII": "klasse VII"
+    }
+  },
+  "regels": [
+    {
+      "id": "v-galv",
+      "soort": "Vergunning",
+      "status": "geldend",
+      "herkomst": "NL, Bal",
+      "loket": "Gemeente (via Omgevingsloket)",
+      "bron": { "label": "Bal §3.4.4", "url": "https://iplo.nl/regelgeving/regels-voor-activiteiten/milieubelastende-activiteiten-hoofdstuk-3-bal/nutssector-industrie/metaalproductenindustrie/" },
+      "gecontroleerdOp": "2026-12-10",
+      "titel": "Omgevingsvergunning voor uw galvanische baden",
+      "voorwaarde": { "alle": [ { "feit": "a_galv" }, { "eenVan": [ { "feit": "g_cyan" }, { "feit": "g_tox" } ] } ] },
+      "waarom": [
+        { "als": { "feit": "g_cyan" }, "tekst": "U werkt met een cyanidebad van 100 liter of meer." },
+        { "tekst": "U hebt een bad van 1 m³ of meer met zeer giftige stoffen." }
+      ],
+      "stappen": [
+        { "tekst": "Vraag een omgevingsvergunning voor een milieubelastende activiteit aan via het Omgevingsloket." },
+        { "tekst": "Begin pas na verlening van de vergunning met deze baden." }
+      ]
+    },
+    {
+      "id": "v-ippc",
+      "soort": "Vergunning",
+      "status": "geldend",
+      "herkomst": "EU-richtlijn (RIE), via Bal",
+      "loket": "Provincie (via Omgevingsloket)",
+      "bron": { "label": "Bal §3.4.4, IPPC-categorie 2.6", "url": "https://iplo.nl/regelgeving/regels-voor-activiteiten/milieubelastende-activiteiten-hoofdstuk-3-bal/nutssector-industrie/metaalproductenindustrie/" },
+      "gecontroleerdOp": "2026-12-10",
+      "titel": "IPPC-installatie: vergunning en beste beschikbare technieken",
+      "voorwaarde": { "alle": [ { "feit": "a_galv" }, { "feit": "g_vol", "groterDan": 30 } ] },
+      "waarom": [
+        { "tekst": "Uw baden zijn samen {g_vol} m³. Boven 30 m³ geldt de richtlijn industriële emissies." }
+      ],
+      "stappen": [
+        { "tekst": "Een omgevingsvergunning is verplicht; die toetst aan de BBT-conclusies voor oppervlaktebehandeling." },
+        { "tekst": "Voor lozing van afvalwater op oppervlaktewater is ook een vergunning nodig." }
+      ]
+    },
+    {
+      "id": "v-hard",
+      "soort": "Vergunning",
+      "status": "geldend",
+      "herkomst": "NL, Bal",
+      "loket": "Gemeente (via Omgevingsloket)",
+      "bron": { "label": "Bal §3.4.4", "url": "https://iplo.nl/regelgeving/regels-voor-activiteiten/milieubelastende-activiteiten-hoofdstuk-3-bal/nutssector-industrie/metaalproductenindustrie/" },
+      "gecontroleerdOp": "2026-12-10",
+      "titel": "Omgevingsvergunning voor harden of gloeien",
+      "voorwaarde": { "alle": [ { "feit": "a_hard" }, { "feit": "h_gas" } ] },
+      "waarom": [ { "tekst": "U hardt of gloeit met zouten, oliën of gassen die niet inert zijn." } ],
+      "stappen": [ { "tekst": "Vraag een omgevingsvergunning aan via het Omgevingsloket." } ]
+    },
+    {
+      "id": "v-m2",
+      "soort": "Vergunning",
+      "status": "geldend",
+      "herkomst": "NL, Bal",
+      "loket": "Gemeente (via Omgevingsloket)",
+      "bron": { "label": "Bal §3.4.4", "url": "https://iplo.nl/regelgeving/regels-voor-activiteiten/milieubelastende-activiteiten-hoofdstuk-3-bal/nutssector-industrie/metaalproductenindustrie/" },
+      "gecontroleerdOp": "2026-12-10",
+      "titel": "Omgevingsvergunning door de grootte van uw productie",
+      "voorwaarde": { "alle": [ { "feit": "z_zwaar" }, { "feit": "z_m2", "minstens": 2000 } ] },
+      "waarom": [ { "tekst": "U smeedt, walst, trekt of maakt ketels en tanks op {z_m2} m². De grens is 2.000 m²." } ],
+      "stappen": [ { "tekst": "Vraag een omgevingsvergunning aan via het Omgevingsloket." } ]
+    },
+    {
+      "id": "m-alg",
+      "soort": "Melding",
+      "status": "geldend",
+      "herkomst": "NL, Bal",
+      "loket": "Gemeente (via Omgevingsloket)",
+      "bron": { "label": "Bal §3.4.4 en hoofdstuk 4", "url": "https://iplo.nl/regelgeving/regels-voor-activiteiten/milieubelastende-activiteiten-hoofdstuk-3-bal/nutssector-industrie/metaalproductenindustrie/" },
+      "gecontroleerdOp": "2026-12-10",
+      "titel": "Melding vóór de start van uw activiteiten",
+      "voorwaarde": { "eenVan": [ { "feit": "a_versp" }, { "feit": "a_snij" }, { "feit": "a_las" }, { "feit": "a_sold" }, { "feit": "a_straal" }, { "feit": "a_coat" }, { "feit": "a_galv" }, { "feit": "a_beits" }, { "feit": "a_hard" }, { "feit": "a_smelt" } ] },
+      "waarom": [ { "tekst": "Voor de werkzaamheden uit hoofdstuk 4 van het Bal geldt een meldplicht." } ],
+      "stappen": [
+        { "tekst": "Meld minstens 4 weken voordat u begint, via het Omgevingsloket." },
+        { "tekst": "De melding vraagt algemene gegevens: naam, adres, begrenzing van de locatie en begindatum." },
+        { "tekst": "Bestaat uw bedrijf al langer en is er onder het Activiteitenbesluit gemeld, dan geldt die melding in de regel nog." }
+      ],
+      "actiepunt": "Doe minstens 4 weken voor de start een melding via het Omgevingsloket."
+    },
+    {
+      "id": "r-418",
+      "soort": "Maatregel",
+      "status": "geldend",
+      "herkomst": "NL, Bal",
+      "loket": "Gemeente",
+      "bron": { "label": "Bal §4.18, art. 4.299", "url": "https://iplo.nl/regelgeving/regels-voor-activiteiten/mechanisch-thermisch-bewerken-metalen/regels-lucht/" },
+      "gecontroleerdOp": "2026-12-10",
+      "titel": "Stof bij mechanisch en thermisch bewerken",
+      "voorwaarde": { "eenVan": [ { "feit": "a_versp" }, { "feit": "a_snij" } ] },
+      "waarom": [ { "tekst": "U bewerkt metaal verspanend, spaanloos of thermisch." } ],
+      "stappen": [
+        { "tekst": "Bewerk binnen, in een gesloten ruimte." },
+        { "tekst": "Zuig de lucht af en voer die bovendaks en omhoog gericht af." },
+        { "tekst": "Met een geschikte filtrerende afscheider voldoet u aan de grenswaarde voor totaal stof (5 mg/Nm³)." },
+        { "tekst": "Bij roestvast staal en koper gelden extra grenswaarden voor chroom(VI) en koper." }
+      ]
+    },
+    {
+      "id": "r-416",
+      "soort": "Maatregel",
+      "status": "geldend",
+      "herkomst": "NL, Bal",
+      "loket": "Gemeente",
+      "bron": { "label": "Bal §4.16, art. 4.267 tot 4.273", "url": "https://iplo.nl/regelgeving/regels-voor-activiteiten/lassen-metalen/" },
+      "gecontroleerdOp": "2026-12-10",
+      "titel": "Lasrook afzuigen en filteren",
+      "voorwaarde": { "feit": "a_las" },
+      "waarom": [
+        { "als": { "feit": "las_kg", "groterDan": 0 }, "tekst": "U last in {las_mat}, met {las_kg} kg lastoevoegmateriaal per jaar." },
+        { "tekst": "U last in {las_mat}." }
+      ],
+      "stappen": [
+        { "tekst": "Las binnen, in een gesloten ruimte, en zuig de lasrook af." },
+        { "als": { "feit": "las_mat", "is": "I" }, "tekst": "Voor klasse I en II gelden geen emissie-eisen." },
+        { "als": { "niet": { "feit": "las_mat", "is": "I" } }, "tekst": "Voer afgezogen lucht bovendaks en omhoog gericht af, of filter die via een filtrerende afscheider of elektrostatisch filter." },
+        { "als": { "alle": [ { "feit": "las_mat", "is": "III" }, { "feit": "las_kg", "groterDan": 6500 } ] }, "tekst": "Let op: boven 6.500 kg per jaar is recirculeren van afgezogen lucht niet meer de standaardmaatregel. Reken op filteren en afvoeren." },
+        { "als": { "alle": [ { "feit": "las_mat", "is": "III" }, { "niet": { "feit": "las_kg", "groterDan": 6500 } } ] }, "tekst": "Recirculeren van gefilterde lucht kan tot 6.500 kg lastoevoegmateriaal per jaar." },
+        { "als": { "alle": [ { "feit": "las_mat", "eenVanWaarden": ["V", "VII"] }, { "feit": "las_kg", "groterDan": 200 } ] }, "tekst": "Let op: boven 200 kg per jaar is recirculeren van afgezogen lucht niet meer de standaardmaatregel. Reken op filteren en afvoeren." },
+        { "als": { "alle": [ { "feit": "las_mat", "eenVanWaarden": ["V", "VII"] }, { "niet": { "feit": "las_kg", "groterDan": 200 } } ] }, "tekst": "Recirculeren van gefilterde lucht kan tot 200 kg lastoevoegmateriaal per jaar." },
+        { "als": { "feit": "las_mat", "is": "V" }, "tekst": "Bij roestvast staal komt chroom(VI) vrij: grenswaarde 0,1 mg/Nm³. Filter alle afgezogen lucht." }
+      ]
+    },
+    {
+      "id": "r-417",
+      "soort": "Maatregel",
+      "status": "geldend",
+      "herkomst": "NL, Bal",
+      "loket": "Gemeente",
+      "bron": { "label": "Bal §4.17", "url": "https://iplo.nl/regelgeving/regels-voor-activiteiten/solderen-metalen/" },
+      "gecontroleerdOp": "2026-12-10",
+      "titel": "Regels voor solderen",
+      "voorwaarde": { "feit": "a_sold" },
+      "waarom": [ { "tekst": "U soldeert metaal." } ],
+      "stappen": [ { "tekst": "Lees de luchtregels voor solderen in §4.17 en zuig soldeerdampen af." } ]
+    },
+    {
+      "id": "r-413",
+      "soort": "Maatregel",
+      "status": "geldend",
+      "herkomst": "NL, Bal",
+      "loket": "Gemeente",
+      "bron": { "label": "Bal §4.13, art. 4.228", "url": "https://iplo.nl/regelgeving/regels-voor-activiteiten/stralen-metalen/regels-lucht/" },
+      "gecontroleerdOp": "2026-12-10",
+      "titel": "Stralen binnen, met filter",
+      "voorwaarde": { "feit": "a_straal" },
+      "waarom": [ { "tekst": "U straalt metaal." } ],
+      "stappen": [
+        { "tekst": "Straal in een gesloten ruimte; buiten stralen mag niet." },
+        { "tekst": "Voer afgezogen lucht af via een filtrerende afscheider of elektrostatisch filter, bovendaks en omhoog gericht." },
+        { "tekst": "Grenswaarde totaal stof: 5 mg/Nm³." }
+      ]
+    },
+    {
+      "id": "r-421",
+      "soort": "Maatregel",
+      "status": "geldend",
+      "herkomst": "NL, Bal",
+      "loket": "Gemeente",
+      "bron": { "label": "Bal §4.21", "url": "https://iplo.nl/regelgeving/regels-voor-activiteiten/reinigen-lijmen-coaten-diverse-materialen/toepassingsbereik-melding/" },
+      "gecontroleerdOp": "2026-12-10",
+      "titel": "Regels voor reinigen en coaten",
+      "voorwaarde": { "feit": "a_coat" },
+      "waarom": [ { "tekst": "U lakt, poedercoat of ontvet met oplosmiddelen." } ],
+      "stappen": [
+        { "tekst": "Lees de lucht- en waterregels van §4.21 voor metalen." },
+        { "tekst": "Gebruikt u veel oplosmiddelen, check dan of u een oplosmiddeleninstallatie hebt (§4.34)." }
+      ]
+    },
+    {
+      "id": "r-411",
+      "soort": "Maatregel",
+      "status": "geldend",
+      "herkomst": "NL, Bal",
+      "loket": "Gemeente",
+      "bron": { "label": "Bal §4.11", "url": "https://iplo.nl/regelgeving/regels-voor-activiteiten/aanbrengen-lagen-metalen/toepassingsbereik-melding/" },
+      "gecontroleerdOp": "2026-12-10",
+      "titel": "Regels voor het aanbrengen van lagen op metaal",
+      "voorwaarde": { "feit": "a_galv" },
+      "waarom": [ { "tekst": "U galvaniseert, verzinkt of verchroomt." } ],
+      "stappen": [
+        { "tekst": "Lees de lucht- en waterregels van §4.11." },
+        { "tekst": "Afvalwater uit baden mag alleen onder voorwaarden geloosd worden." }
+      ]
+    },
+    {
+      "id": "r-415",
+      "soort": "Maatregel",
+      "status": "geldend",
+      "herkomst": "NL, Bal",
+      "loket": "Gemeente",
+      "bron": { "label": "Bal §4.15", "url": "https://iplo.nl/regelgeving/regels-voor-activiteiten/etsen-beitsen-metalen/regels-lucht/" },
+      "gecontroleerdOp": "2026-12-10",
+      "titel": "Regels voor beitsen en etsen",
+      "voorwaarde": { "feit": "a_beits" },
+      "waarom": [ { "tekst": "U beitst of etst metaal." } ],
+      "stappen": [ { "tekst": "Lees de luchtregels van §4.15 en zuig zuurdampen af." } ]
+    },
+    {
+      "id": "r-412",
+      "soort": "Controleren",
+      "status": "geldend",
+      "herkomst": "NL, Bal",
+      "loket": "Gemeente",
+      "bron": { "label": "Bal §4.12 en §3.4.4", "url": "https://iplo.nl/regelgeving/regels-voor-activiteiten/smelten-gieten-metalen/toepassingsbereik-melding/" },
+      "gecontroleerdOp": "2026-12-10",
+      "titel": "Smelten en gieten: check of u een vergunning nodig hebt",
+      "voorwaarde": { "feit": "a_smelt" },
+      "waarom": [ { "tekst": "U smelt of giet metaal." } ],
+      "stappen": [
+        { "tekst": "Bij sommige metalen en hoeveelheden is een vergunning nodig, bijvoorbeeld meer dan 500 kg edelmetaal per jaar. Doe de Vergunningcheck." },
+        { "tekst": "Lees de regels van §4.12." }
+      ]
+    },
+    {
+      "id": "e-ebp",
+      "soort": "Rapporteren",
+      "status": "geldend",
+      "herkomst": "EU-richtlijn energie-efficiëntie, via Bal",
+      "loket": "RVO en gemeente",
+      "bron": { "label": "Bal §5.4.1", "url": "https://iplo.nl/thema/energiebesparing/nieuws-energiebesparing/2026/wijzigingen-energiebesparingsplicht-2027-bekend/" },
+      "gecontroleerdOp": "2026-12-10",
+      "titel": "Energiebesparingsplicht en informatieplicht",
+      "voorwaarde": { "eenVan": [ { "feit": "e_kwh", "minstens": 50000 }, { "feit": "e_gas", "minstens": 25000 } ] },
+      "waarom": [ { "tekst": "U verbruikt {e_kwh} kWh stroom en {e_gas} m³ gas. De grens is 50.000 kWh of 25.000 m³." } ],
+      "stappen": [
+        { "tekst": "Neem alle energiebesparende maatregelen met een terugverdientijd van 5 jaar of minder." },
+        { "tekst": "Rapporteer de genomen maatregelen bij RVO (informatieplicht)." }
+      ],
+      "actiepunt": "Rapporteer uw energiebesparende maatregelen bij RVO."
+    },
+    {
+      "id": "c-cbam",
+      "soort": "Rapporteren",
+      "status": "geldend",
+      "herkomst": "EU-verordening (CBAM)",
+      "loket": "Nederlandse Emissieautoriteit",
+      "bron": { "label": "CBAM-verordening", "url": "https://www.hsfkramer.com/zh_HK/notes/energy/2026-posts/operationalisation-and-simplification-of-the-eu-cbam" },
+      "gecontroleerdOp": "2026-12-10",
+      "titel": "CO₂-grensheffing (CBAM) op uw import",
+      "voorwaarde": { "feit": "i_ton", "groterDan": 50 },
+      "waarom": [ { "tekst": "U importeert {i_ton} ton staal of aluminium van buiten de EU. Boven 50 ton per jaar geldt CBAM." } ],
+      "stappen": [
+        { "tekst": "Zorg dat u (of uw douane-vertegenwoordiger) geregistreerd bent als CBAM-aangever." },
+        { "tekst": "Vraag uw leveranciers om de ingebedde CO₂-uitstoot van de goederen." },
+        { "tekst": "De eerste jaaraangifte over 2026 en het inleveren van certificaten moeten uiterlijk 30 september 2027 gebeuren." }
+      ],
+      "actiepunt": "Regel uw CBAM-registratie en vraag CO₂-gegevens op bij leveranciers."
+    },
+    {
+      "id": "v-opslag",
+      "soort": "Vergunning",
+      "status": "geldend",
+      "herkomst": "NL, Bal (externe veiligheid)",
+      "loket": "Gemeente (via Omgevingsloket)",
+      "bron": { "label": "Bal §3.2.9", "url": "https://iplo.nl/regelgeving/regels-voor-activiteiten/milieubelastende-activiteiten-hoofdstuk-3-bal/activiteiten-die-bedrijfstakken-overstijgen/opslaan-gevaarlijke/" },
+      "gecontroleerdOp": "2026-12-10",
+      "titel": "Omgevingsvergunning voor opslag van gevaarlijke stoffen",
+      "voorwaarde": { "feit": "o_opslag", "is": "hoog" },
+      "waarom": [ { "tekst": "U slaat 10.000 kg of meer gevaarlijke stoffen in verpakking op." } ],
+      "stappen": [
+        { "tekst": "Vraag een omgevingsvergunning aan via het Omgevingsloket." },
+        { "tekst": "Ook bij minder kan een vergunning nodig zijn, bijv. bij meer dan 1.500 liter giftige gassen in gasflessen." }
+      ]
+    },
+    {
+      "id": "r-opslag",
+      "soort": "Maatregel",
+      "status": "geldend",
+      "herkomst": "NL, Bal",
+      "loket": "Gemeente",
+      "bron": { "label": "Bal §3.2.9 en §4.98 (PGS 15)", "url": "https://iplo.nl/regelgeving/regels-voor-activiteiten/milieubelastende-activiteiten-hoofdstuk-3-bal/activiteiten-die-bedrijfstakken-overstijgen/opslaan-gevaarlijke/" },
+      "gecontroleerdOp": "2026-12-10",
+      "titel": "Veilige opslag van gevaarlijke stoffen",
+      "voorwaarde": { "feit": "o_opslag", "is": "mid" },
+      "waarom": [ { "tekst": "U slaat 1.000 kg of meer gevaarlijke stoffen in verpakking op." } ],
+      "stappen": [
+        { "tekst": "De regels van §4.98 gelden, gebaseerd op richtlijn PGS 15." },
+        { "tekst": "Houd per opslagplaats bij hoeveel en welke stoffen er staan (ADR-klasse)." }
+      ]
+    },
+    {
+      "id": "w-riool",
+      "soort": "Maatregel",
+      "status": "geldend",
+      "herkomst": "NL, Bal",
+      "loket": "Gemeente",
+      "bron": { "label": "Bal §4.18, art. 4.292", "url": "https://iplo.nl/regelgeving/regels-voor-activiteiten/mechanisch-thermisch-bewerken-metalen/regels-water/" },
+      "gecontroleerdOp": "2026-12-10",
+      "titel": "Afvalwater naar het riool",
+      "voorwaarde": { "feit": "w_water", "is": "riool" },
+      "waarom": [ { "tekst": "Uw afvalwater gaat naar het riool. Dat is de voorkeursroute." } ],
+      "stappen": [
+        { "tekst": "Hergebruik koel-, spoel- en smeerwater zo veel mogelijk, bijv. in een gesloten circuit." },
+        { "als": { "eenVan": [ { "feit": "a_versp" }, { "feit": "a_snij" } ] }, "tekst": "Grenswaarden bij lozing: 20 mg/l olie en 300 mg/l onopgeloste stoffen." },
+        { "als": { "eenVan": [ { "feit": "a_versp" }, { "feit": "a_snij" } ] }, "tekst": "Haalt u die niet met preventie, plaats dan een olieafscheider en slibvangput." },
+        { "als": { "eenVan": [ { "feit": "a_galv" }, { "feit": "a_beits" }, { "feit": "a_coat" }, { "feit": "a_straal" } ] }, "tekst": "Lees ook de waterregels bij uw andere activiteiten (bijv. §4.11, §4.13, §4.15 of §4.21)." }
+      ]
+    },
+    {
+      "id": "w-opp",
+      "soort": "Controleren",
+      "status": "geldend",
+      "herkomst": "NL, Bal en waterschap",
+      "loket": "Waterschap of Rijkswaterstaat",
+      "bron": { "label": "IPLO: afvalwater bij werken met metaal", "url": "https://iplo.nl/thema/water/afvalwater-activiteiten/afvalwater-vanuit-technische-processen/werken-metaal" },
+      "gecontroleerdOp": "2026-12-10",
+      "titel": "Lozen op oppervlaktewater of bodem: check uw loket",
+      "voorwaarde": { "feit": "w_water", "is": "opp" },
+      "waarom": [ { "tekst": "Voor metaalbewerking noemt het Bal het riool als voorkeursroute." } ],
+      "stappen": [
+        { "tekst": "Doe de Vergunningcheck: voor lozen op oppervlaktewater is vaak het waterschap het loket." },
+        { "tekst": "Onderzoek of u kunt aansluiten op het riool of het water kunt hergebruiken." }
+      ]
+    },
+    {
+      "id": "a-gev",
+      "soort": "Administratie",
+      "status": "geldend",
+      "herkomst": "NL, Wet milieubeheer",
+      "loket": "Landelijk Meldpunt Afvalstoffen",
+      "bron": { "label": "Ondernemersplein: afval registreren", "url": "https://ondernemersplein.overheid.nl/wetten-en-regels/bedrijfsafvalstoffen-registreren-en-melden/" },
+      "gecontroleerdOp": "2026-12-10",
+      "titel": "Gevaarlijk afval scheiden, afgeven en registreren",
+      "voorwaarde": { "feit": "w_gev" },
+      "waarom": [ { "tekst": "In uw werkplaats ontstaat gevaarlijk afval." } ],
+      "stappen": [
+        { "tekst": "Houd gevaarlijk afval gescheiden van ander afval." },
+        { "tekst": "Geef het af aan een erkende inzamelaar (check de VIHB-lijst van NIWO)." },
+        { "tekst": "Registreer per afgifte datum, soort en hoeveelheid, met contract, rekening en een kopie van de begeleidingsbrief." },
+        { "tekst": "Bewaar deze gegevens 5 jaar." }
+      ],
+      "actiepunt": "Geef gevaarlijk afval af aan een erkende inzamelaar en bewaar de administratie 5 jaar."
+    },
+    {
+      "id": "f-rie",
+      "soort": "Komt eraan",
+      "status": "in behandeling",
+      "herkomst": "EU-richtlijn 2024/1785",
+      "loket": "Provincie",
+      "verwacht": "Nog geen datum; EU-termijn was 1 juli 2026",
+      "bron": { "label": "Wetsvoorstel 36.864", "url": "https://www.eerstekamer.nl/wetsvoorstel/36864_implementatie_herziening" },
+      "gecontroleerdOp": "2026-12-10",
+      "titel": "Herziene richtlijn industriële emissies",
+      "voorwaarde": { "alle": [ { "feit": "a_galv" }, { "feit": "g_vol", "groterDan": 30 } ] },
+      "waarom": [ { "tekst": "Uw installatie valt onder de RIE. Het Nederlandse wetsvoorstel ligt bij de Eerste Kamer." } ],
+      "stappen": [
+        { "tekst": "Verwacht strengere meldplichten bij incidenten en meer openbaarheid van gegevens." },
+        { "tekst": "Uw milieugegevens gaan via het nieuwe Portaal Industriële Emissies." }
+      ]
+    },
+    {
+      "id": "f-cr6",
+      "soort": "Komt eraan",
+      "status": "in behandeling",
+      "herkomst": "EU-verordening REACH",
+      "loket": "Europese Commissie, daarna ILT",
+      "verwacht": "Besluit verwacht na advies ECHA; overgang naar verwachting 3 jaar of langer",
+      "bron": { "label": "ECHA-restrictievoorstel", "url": "https://www.ihk.de/braunschweig/beratung-und-service/umwelt-und-energie/umwelt/reach-verordnungen/pfas-und-chrom-vi-beschraenkung-7248648" },
+      "gecontroleerdOp": "2026-12-10",
+      "titel": "EU-beperking van chroom(VI)-stoffen",
+      "voorwaarde": { "alle": [ { "feit": "a_galv" }, { "feit": "g_cr6" } ] },
+      "waarom": [ { "tekst": "U werkt met chroom(VI). De EU wil het gebruik ervan sterk beperken." } ],
+      "stappen": [
+        { "tekst": "Inventariseer waar u chroom(VI) gebruikt en hoeveel." },
+        { "tekst": "Onderzoek nu al alternatieven, zoals chroom(III)-processen." }
+      ]
+    },
+    {
+      "id": "f-pfas",
+      "soort": "Komt eraan",
+      "status": "in behandeling",
+      "herkomst": "EU-verordening REACH",
+      "loket": "Europese Commissie",
+      "verwacht": "Besluit nog niet genomen; daarna minstens 18 maanden overgang",
+      "bron": { "label": "PFAS-restrictievoorstel", "url": "https://www.ihk.de/braunschweig/beratung-und-service/umwelt-und-energie/umwelt/reach-verordnungen/pfas-und-chrom-vi-beschraenkung-7248648" },
+      "gecontroleerdOp": "2026-12-10",
+      "titel": "Brede EU-beperking van PFAS",
+      "voorwaarde": { "eenVan": [ { "feit": "a_galv" }, { "feit": "a_coat" } ] },
+      "waarom": [ { "tekst": "In baden en coatings zitten soms PFAS, bijvoorbeeld in nevelonderdrukkers of fluorpolymeren." } ],
+      "stappen": [
+        { "tekst": "Vraag uw leveranciers of hun middelen PFAS bevatten (zie het veiligheidsinformatieblad)." },
+        { "tekst": "Houd een lijst bij van producten met PFAS." }
+      ]
+    },
+    {
+      "id": "f-ebp",
+      "soort": "Komt eraan",
+      "status": "aangekondigd",
+      "herkomst": "NL, op basis van EU-richtlijn",
+      "loket": "RVO en gemeente",
+      "verwacht": "Gepland voor 2027; in consultatie sinds april 2026",
+      "bron": { "label": "IPLO-nieuws", "url": "https://iplo.nl/thema/energiebesparing/nieuws-energiebesparing/2026/wijzigingen-energiebesparingsplicht-2027-bekend/" },
+      "gecontroleerdOp": "2026-12-10",
+      "titel": "Strengere energiebesparingsplicht",
+      "voorwaarde": { "eenVan": [ { "feit": "e_kwh", "minstens": 50000 }, { "feit": "e_gas", "minstens": 25000 } ] },
+      "waarom": [ { "tekst": "Maatregelen met een terugverdientijd tot 7 jaar worden verplicht, in plaats van 5 jaar." } ],
+      "stappen": [
+        { "tekst": "Laat bij uw volgende investeringsplan ook maatregelen tot 7 jaar terugverdientijd doorrekenen." }
+      ]
+    }
+  ]
+}

@@ -1,69 +1,37 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import { RegelCheck } from "@/components/RegelCheck";
+import { regelbank } from "@/regelbank";
+import { datumNL } from "@/lib/datum";
 
 export default function Home() {
+  // Bronnenlijst komt uit de regelbank zelf, zodat die nooit uit de pas loopt.
+  const bronnen = [...new Map(regelbank.regels.map((r) => [r.bron.url, r.bron])).values()];
+
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.tsx</code> file.
-          </h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <>
+      <header className="band top">
+        <div className="wrap">
+          <div>
+            <h1>Welke milieuregels gelden voor mijn metaalbedrijf?</h1>
+            <p>Vink aan wat uw werkplaats doet. U ziet direct of u een vergunning of melding nodig hebt, welke regels gelden en welke EU-regels eraan komen.</p>
+          </div>
+          <div className="flow" aria-label="Opbouw: vragenlijst, regelbank, advies">
+            <span><b>1</b> Vragenlijst</span><i>→</i><span><b>2</b> Regelbank</span><i>→</i><span><b>3</b> Advies</span>
+          </div>
         </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </header>
+      <div className="warn band">
+        <div className="wrap">
+          <b>Geen juridisch advies.</b> Regels gecontroleerd op {datumNL(regelbank.gecontroleerdOp)} aan de hand van IPLO en het Bal. Lokale regels (omgevingsplan, waterschap) staan er niet in. Check altijd de{" "}
+          <a href="https://omgevingswet.overheid.nl/checken">Vergunningcheck van het Omgevingsloket</a>.
         </div>
-      </main>
-    </div>
+      </div>
+      <RegelCheck />
+      <footer className="band">
+        <div className="wrap">
+          <h3>Bronnen</h3>
+          <ul>{bronnen.map((b) => <li key={b.url}><a href={b.url}>{b.label}</a></li>)}</ul>
+        </div>
+      </footer>
+    </>
   );
 }
