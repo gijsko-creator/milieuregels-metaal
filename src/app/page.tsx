@@ -1,4 +1,5 @@
 import { RegelCheck } from "@/components/RegelCheck";
+import { AgentChat } from "@/components/AgentChat";
 import { regelbank } from "@/regelbank";
 import { datumNL } from "@/lib/datum";
 
@@ -26,6 +27,7 @@ export default function Home() {
         </div>
       </div>
       <RegelCheck />
+      <AgentChat />
       <footer className="band">
         <div className="wrap">
           <h3>Bronnen</h3>
