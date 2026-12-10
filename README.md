@@ -1,5 +1,7 @@
 # Milieuregels metaal
 
+**Live:** https://milieuregels-metaal.vercel.app
+
 **Welke milieuregels gelden voor mijn metaalbedrijf?** Een ondernemer vinkt aan wat de werkplaats doet en ziet direct of er een vergunning of melding nodig is, welke regels uit het Besluit activiteiten leefomgeving (Bal) gelden, wat er concreet moet gebeuren, en welke EU-regels eraan komen.
 
 > Geen juridisch advies. Lokale regels (omgevingsplan, waterschap) staan er niet in; de app verwijst daarvoor naar de Vergunningcheck van het Omgevingsloket.
