@@ -122,6 +122,7 @@ export function Vragenlijst({ profiel: p, wijzig, voorbeeld, wis }: Props) {
       <fieldset>
         <legend>Inkoop</legend>
         <Getal p={p} wijzig={wijzig} veld="i_ton" label="Staal of aluminium van buiten de EU (ton per jaar)" stap={5} />
+        <Vink p={p} wijzig={wijzig} veld="i_zelf" label="Wij importeren dit zelf" uitleg="u staat zelf als importeur op de douaneaangifte; koopt u bij een groothandel in de EU, dan is die meestal de importeur" />
         <div className="btns">
           <button type="button" className="main" onClick={voorbeeld}>Voorbeeld: constructiewerkplaats</button>
           <button type="button" onClick={wis}>Alles wissen</button>

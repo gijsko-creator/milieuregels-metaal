@@ -252,8 +252,8 @@
       "bron": { "label": "CBAM-verordening", "url": "https://www.hsfkramer.com/zh_HK/notes/energy/2026-posts/operationalisation-and-simplification-of-the-eu-cbam" },
       "gecontroleerdOp": "2026-12-10",
       "titel": "CO₂-grensheffing (CBAM) op uw import",
-      "voorwaarde": { "feit": "i_ton", "groterDan": 50 },
-      "waarom": [ { "tekst": "U importeert {i_ton} ton staal of aluminium van buiten de EU. Boven 50 ton per jaar geldt CBAM." } ],
+      "voorwaarde": { "alle": [ { "feit": "i_zelf" }, { "feit": "i_ton", "groterDan": 50 } ] },
+      "waarom": [ { "tekst": "U importeert zelf {i_ton} ton staal of aluminium van buiten de EU. Boven 50 ton per jaar geldt CBAM voor de importeur." } ],
       "stappen": [
         { "tekst": "Zorg dat u (of uw douane-vertegenwoordiger) geregistreerd bent als CBAM-aangever." },
         { "tekst": "Vraag uw leveranciers om de ingebedde CO₂-uitstoot van de goederen." },

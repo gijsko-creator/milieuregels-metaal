@@ -11,7 +11,7 @@ export const ACTIVITEITEN = [
 
 export const JA_NEE_VELDEN = [
   ...ACTIVITEITEN,
-  "g_cyan", "g_tox", "g_cr6", "h_gas", "z_zwaar", "w_gev",
+  "g_cyan", "g_tox", "g_cr6", "h_gas", "z_zwaar", "w_gev", "i_zelf",
 ] as const;
 
 export const GETAL_VELDEN = ["las_kg", "g_vol", "z_m2", "e_kwh", "e_gas", "i_ton"] as const;
@@ -51,7 +51,7 @@ export const VOORBEELD_PROFIEL: Profiel = {
   ...LEEG_PROFIEL,
   a_versp: true, a_snij: true, a_las: true, las_mat: "III", las_kg: 1800,
   a_straal: true, a_coat: true, z_m2: 1200, e_kwh: 120000, e_gas: 18000,
-  i_ton: 80, w_water: "riool", w_gev: true, o_opslag: "mid",
+  i_ton: 80, i_zelf: true, w_water: "riool", w_gev: true, o_opslag: "mid",
 };
 
 /** Maakt van willekeurige invoer (bijv. uit localStorage) een geldig profiel. */

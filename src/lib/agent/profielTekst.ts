@@ -27,6 +27,7 @@ const JA_NEE: Record<(typeof JA_NEE_VELDEN)[number], string> = {
   a_smelt: "Smelten of gieten van metaal",
   z_zwaar: "Smeden, walsen, trekken of ketels en tanks maken",
   w_gev: "Er ontstaat gevaarlijk afval",
+  i_zelf: "Importeert staal of aluminium zelf van buiten de EU (staat zelf als importeur op de douaneaangifte)",
 };
 
 const GETAL: Record<(typeof GETAL_VELDEN)[number], string> = {
