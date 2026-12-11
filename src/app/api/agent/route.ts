@@ -1,6 +1,7 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { z } from "zod";
 import { vraagClaude } from "@/lib/agent/claude";
+import { naarProfiel } from "@/lib/profiel";
 
 /**
  * POST /api/agent
@@ -9,7 +10,7 @@ import { vraagClaude } from "@/lib/agent/claude";
  * (draait op de server van Vercel) stuurt hem met de geheime sleutel door naar Claude
  * en geeft het antwoord terug.
  *
- * Browser ──{ vraag }──► /api/agent ──sleutel + vraag──► Claude
+ * Browser ──{ vraag, profiel }──► /api/agent ──sleutel + vraag──► Claude
  * Browser ◄─{ antwoord }─ /api/agent ◄──── antwoord ───── Claude
  */
 
@@ -20,6 +21,10 @@ export const maxDuration = 60;
 // dus we vertrouwen de invoer niet zomaar.
 const Invoer = z.object({
   vraag: z.string().trim().min(3, "Stel een vraag van minstens 3 tekens.").max(2000, "Maximaal 2000 tekens."),
+  // Het profiel komt uit de browser. naarProfiel() maakt er altijd een geldig profiel van:
+  // onbekende velden vallen weg, rare waarden worden "nee" of 0. Zo kan niemand via het
+  // profiel extra tekst naar Claude smokkelen.
+  profiel: z.unknown().transform(naarProfiel),
 });
 
 export async function POST(request: Request) {
@@ -39,7 +44,7 @@ export async function POST(request: Request) {
 
   // 3. Vraag het aan Claude, en vang de bekende fouten netjes af.
   try {
-    const resultaat = await vraagClaude(invoer.data.vraag);
+    const resultaat = await vraagClaude(invoer.data.vraag, invoer.data.profiel);
     return Response.json(resultaat, { status: resultaat.ok ? 200 : 422 });
   } catch (error) {
     if (error instanceof Anthropic.AuthenticationError) {

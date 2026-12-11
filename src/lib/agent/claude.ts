@@ -1,4 +1,7 @@
 import Anthropic from "@anthropic-ai/sdk";
+import type { Profiel } from "@/lib/profiel";
+import { profielAlsTekst } from "./profielTekst";
+import { SYSTEEMPROMPT } from "./systeemprompt";
 
 /**
  * Stap 2: één plek waar we met Claude praten.
@@ -24,8 +27,14 @@ export type AgentAntwoord =
   | { ok: true; antwoord: string; model: string }
   | { ok: false; fout: string };
 
-/** Stuurt één vraag naar Claude en geeft de tekst van het antwoord terug. */
-export async function vraagClaude(vraag: string): Promise<AgentAntwoord> {
+/**
+ * Stuurt één vraag naar Claude, samen met het bedrijfsprofiel, en geeft de tekst van het antwoord terug.
+ */
+export async function vraagClaude(vraag: string, profiel: Profiel): Promise<AgentAntwoord> {
+  // Het bericht van de gebruiker bestaat uit twee delen: eerst het profiel (context), dan de vraag.
+  // De XML-achtige tags laten het model zien waar het profiel ophoudt en de vraag begint.
+  const bericht = `<bedrijfsprofiel>\n${profielAlsTekst(profiel)}\n</bedrijfsprofiel>\n\n<vraag>\n${vraag}\n</vraag>`;
+
   const response = await getClient().beta.messages.create({
     model: MODEL,
     // Bovengrens voor de lengte van het antwoord (in tokens, ongeveer 0,75 woord per token).
@@ -36,8 +45,9 @@ export async function vraagClaude(vraag: string): Promise<AgentAntwoord> {
     // het automatisch met een ander model. Zo krijgt de gebruiker minder snel "geen antwoord".
     betas: ["server-side-fallback-2026-07-01"],
     fallbacks: "default",
-    // In stap 3 komt hier de systeemprompt bij (wie is de agent, wat mag hij wel en niet).
-    messages: [{ role: "user", content: vraag }],
+    // De systeemprompt: wie is de agent, voor wie werkt hij, wat is goed werk (zie systeemprompt.ts).
+    system: SYSTEEMPROMPT,
+    messages: [{ role: "user", content: bericht }],
   });
 
   // Controleer eerst waarom het model stopte, pas daarna lezen we de inhoud.

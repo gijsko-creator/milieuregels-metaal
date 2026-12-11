@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import type { Profiel } from "@/lib/profiel";
 
 type Bericht = { van: "jij" | "assistent" | "fout"; tekst: string };
 
@@ -8,8 +9,10 @@ type Bericht = { van: "jij" | "assistent" | "fout"; tekst: string };
  * Stap 2: een simpel vraagvenster voor de AI-assistent.
  * Dit draait in de browser en praat alleen met onze eigen route /api/agent,
  * nooit rechtstreeks met Claude. Zo blijft de API-sleutel op de server.
+ *
+ * Stap 3: het ingevulde profiel gaat bij elke vraag mee, zodat het antwoord over dít bedrijf gaat.
  */
-export function AgentChat() {
+export function AgentChat({ profiel }: { profiel: Profiel }) {
   const [vraag, setVraag] = useState("");
   const [berichten, setBerichten] = useState<Bericht[]>([]);
   const [bezig, setBezig] = useState(false);
@@ -26,7 +29,7 @@ export function AgentChat() {
       const res = await fetch("/api/agent", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ vraag: tekst }),
+        body: JSON.stringify({ vraag: tekst, profiel }),
       });
       const data = await res.json();
       setBerichten((b) => [...b, data.ok ? { van: "assistent", tekst: data.antwoord } : { van: "fout", tekst: data.fout }]);
@@ -42,7 +45,7 @@ export function AgentChat() {
       <div className="wrap">
         <h2 id="agent-kop">Vraag het de AI-assistent <span className="tag">proef</span></h2>
         <p className="hint">
-          Stel een vraag over milieuregels voor uw metaalbedrijf. <b>Geen juridisch advies:</b> de assistent kan fouten maken.
+          Stel een vraag over milieuregels voor uw metaalbedrijf. De assistent kent wat u hierboven hebt ingevuld. <b>Geen juridisch advies:</b> de assistent kan fouten maken.
           Controleer belangrijke punten altijd bij de bron of het Omgevingsloket.
         </p>
         <div className="chat" aria-live="polite">
