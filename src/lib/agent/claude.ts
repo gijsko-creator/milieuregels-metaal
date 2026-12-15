@@ -18,11 +18,13 @@ export const MODEL = "claude-opus-5-5";
 /**
  * Stap 4: de sites waarop de agent mag zoeken. Alleen officiële bronnen,
  * zodat het antwoord niet op een blog of oud forumbericht rust.
- * Subdomeinen tellen mee: "overheid.nl" dekt ook wetten.overheid.nl en omgevingswet.overheid.nl.
+ * Een domein dekt ook zijn subdomeinen. Daarom staat "overheid.nl" er niet in (dat dekt álle
+ * overheidssites), maar alleen de twee subdomeinen die we nodig hebben.
  */
 export const ZOEK_SITES = [
   "iplo.nl", // Informatiepunt Leefomgeving: uitleg bij de Omgevingswet en het Bal
-  "overheid.nl", // wetten.overheid.nl (wetteksten) en omgevingswet.overheid.nl (Omgevingsloket)
+  "wetten.overheid.nl", // de officiële wetteksten, zoals het Bal
+  "omgevingswet.overheid.nl", // het Omgevingsloket en de Vergunningcheck
   "officielebekendmakingen.nl", // Staatsblad en Staatscourant: nieuwe en gewijzigde regels
   "eur-lex.europa.eu", // EU-wetgeving
   "rvo.nl", // RVO: o.a. energiebesparingsplicht
