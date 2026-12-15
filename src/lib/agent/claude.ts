@@ -27,7 +27,11 @@ export const ZOEK_SITES = [
   "wetten.overheid.nl", // de officiële wetteksten, zoals het Bal
   "omgevingswet.overheid.nl", // het Omgevingsloket en de Vergunningcheck
   "officielebekendmakingen.nl", // Staatsblad en Staatscourant: nieuwe en gewijzigde regels
+  "ondernemersplein.overheid.nl", // Ondernemersplein (KVK en overheid): uitleg voor ondernemers
+  "eerstekamer.nl", // wetsvoorstellen die nog in behandeling zijn
   "eur-lex.europa.eu", // EU-wetgeving
+  "echa.europa.eu", // Europees Chemicaliënagentschap: REACH-beperkingen zoals chroom(VI) en PFAS
+  "transition-pathways.europa.eu", // Europese Commissie: nieuws over komende chemicaliënregels
   "rvo.nl", // RVO: o.a. energiebesparingsplicht
   "emissieautoriteit.nl", // NEa: o.a. CBAM
 ];
