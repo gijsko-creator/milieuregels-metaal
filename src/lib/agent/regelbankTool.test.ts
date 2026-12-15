@@ -25,3 +25,16 @@ describe("zoek_regelbank", () => {
     expect(zoek("", LEEG_PROFIEL).gevonden).toBe(0);
   });
 });
+
+describe("bronnen in de regelbank", () => {
+  it("staan allemaal op een officiële site die de agent mag openen", async () => {
+    const { regelbank } = await import("@/regelbank");
+    const { ZOEK_SITES } = await import("./claude");
+    const toegestaan = (url: string) => {
+      const host = new URL(url).hostname;
+      return ZOEK_SITES.some((site) => host === site || host.endsWith(`.${site}`));
+    };
+    const fout = regelbank.regels.filter((r) => !toegestaan(r.bron.url)).map((r) => `${r.id}: ${r.bron.url}`);
+    expect(fout).toEqual([]);
+  });
+});

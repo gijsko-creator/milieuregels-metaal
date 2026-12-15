@@ -249,7 +249,7 @@
       "status": "geldend",
       "herkomst": "EU-verordening (CBAM)",
       "loket": "Nederlandse Emissieautoriteit",
-      "bron": { "label": "CBAM-verordening", "url": "https://www.hsfkramer.com/zh_HK/notes/energy/2026-posts/operationalisation-and-simplification-of-the-eu-cbam" },
+      "bron": { "label": "CBAM-verordening (EU) 2023/956", "url": "https://eur-lex.europa.eu/eli/reg/2023/956/oj" },
       "gecontroleerdOp": "2026-12-10",
       "titel": "CO₂-grensheffing (CBAM) op uw import",
       "voorwaarde": { "alle": [ { "feit": "i_zelf" }, { "feit": "i_ton", "groterDan": 50 } ] },
