@@ -16,6 +16,15 @@ describe("zoek_regelbank", () => {
     expect(zoek("cbam", { ...VOORBEELD_PROFIEL, i_zelf: false }).regels[0].geldtVoorDitBedrijf).toBe(false);
   });
 
+  it("vindt regels via de vraag uit de vragenlijst (lassen → lasrook)", () => {
+    const ids = zoek("lassen").regels.map((r: { id: string }) => r.id);
+    expect(ids).toContain("r-416");
+  });
+
+  it.each(["lassen", "stralen", "coaten", "afvalwater", "cbam", "energie", "pfas"])("vindt iets voor %s", (woord) => {
+    expect(zoek(woord).gevonden).toBeGreaterThan(0);
+  });
+
   it("vult profielwaarden in de teksten in", () => {
     expect(zoek("cbam").regels[0].waarom).toContain("80 ton");
   });
