@@ -3,7 +3,8 @@
 import { useState } from "react";
 import type { Profiel } from "@/lib/profiel";
 
-type Bericht = { van: "jij" | "assistent" | "fout"; tekst: string };
+type Bron = { url: string; titel: string };
+type Bericht = { van: "jij" | "assistent" | "fout"; tekst: string; bronnen?: Bron[] };
 
 /**
  * Stap 2: een simpel vraagvenster voor de AI-assistent.
@@ -11,6 +12,7 @@ type Bericht = { van: "jij" | "assistent" | "fout"; tekst: string };
  * nooit rechtstreeks met Claude. Zo blijft de API-sleutel op de server.
  *
  * Stap 3: het ingevulde profiel gaat bij elke vraag mee, zodat het antwoord over dít bedrijf gaat.
+ * Stap 4: onder het antwoord staan de webpagina's waar de assistent zijn informatie vandaan haalde.
  */
 export function AgentChat({ profiel }: { profiel: Profiel }) {
   const [vraag, setVraag] = useState("");
@@ -32,7 +34,7 @@ export function AgentChat({ profiel }: { profiel: Profiel }) {
         body: JSON.stringify({ vraag: tekst, profiel }),
       });
       const data = await res.json();
-      setBerichten((b) => [...b, data.ok ? { van: "assistent", tekst: data.antwoord } : { van: "fout", tekst: data.fout }]);
+      setBerichten((b) => [...b, data.ok ? { van: "assistent", tekst: data.antwoord, bronnen: data.bronnen } : { van: "fout", tekst: data.fout }]);
     } catch {
       setBerichten((b) => [...b, { van: "fout", tekst: "Geen verbinding met de assistent." }]);
     } finally {
@@ -53,9 +55,15 @@ export function AgentChat({ profiel }: { profiel: Profiel }) {
             <div key={i} className={`msg ${m.van}`}>
               <small>{m.van === "jij" ? "U" : m.van === "fout" ? "Melding" : "Assistent"}</small>
               <p>{m.tekst}</p>
+              {m.bronnen && m.bronnen.length > 0 && (
+                <div className="bronnen">
+                  <small>Bronnen</small>
+                  <ul>{m.bronnen.map((b) => <li key={b.url}><a href={b.url} target="_blank" rel="noreferrer">{b.titel}</a></li>)}</ul>
+                </div>
+              )}
             </div>
           ))}
-          {bezig && <p className="hint">De assistent denkt na…</p>}
+          {bezig && <p className="hint">De assistent zoekt en denkt na… (dit kan een halve minuut duren)</p>}
         </div>
         <form onSubmit={verstuur} className="ask">
           <label htmlFor="agent-vraag" className="sr">Uw vraag</label>

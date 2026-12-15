@@ -14,8 +14,9 @@ import { naarProfiel } from "@/lib/profiel";
  * Browser ◄─{ antwoord }─ /api/agent ◄──── antwoord ───── Claude
  */
 
-// Een antwoord van Claude kan even duren; geef de functie op Vercel maximaal 60 seconden.
-export const maxDuration = 60;
+// Een antwoord van Claude kan even duren, zeker als hij eerst op internet zoekt (stap 4).
+// Geef de functie op Vercel maximaal 120 seconden.
+export const maxDuration = 120;
 
 // Controleer wat de browser stuurt. Iedereen op internet kan deze URL aanroepen,
 // dus we vertrouwen de invoer niet zomaar.
