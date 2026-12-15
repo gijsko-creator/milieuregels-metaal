@@ -23,4 +23,15 @@ describe("bronnenUit", () => {
       { url: "https://wetten.overheid.nl/bal", titel: "https://wetten.overheid.nl/bal" },
     ]);
   });
+
+  it("telt pagina's die met web_fetch zijn geopend ook als bron", () => {
+    const content = [
+      {
+        type: "web_fetch_tool_result",
+        tool_use_id: "x",
+        content: { type: "web_fetch_result", url: "https://iplo.nl/bal", retrieved_at: null, content: { type: "document", title: "Bal - IPLO" } },
+      },
+    ] as unknown as Anthropic.Beta.BetaContentBlock[];
+    expect(bronnenUit(content)).toEqual([{ url: "https://iplo.nl/bal", titel: "Bal - IPLO" }]);
+  });
 });
