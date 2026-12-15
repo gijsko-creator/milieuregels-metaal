@@ -96,3 +96,5 @@ footer li{break-inside:avoid;margin-bottom:4px}
 .ask textarea{font:16px var(--font-tekst),sans-serif;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:100%;resize:vertical}
 .ask button:disabled{opacity:.5;cursor:default}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.bronnen{margin-top:8px;border-top:1px solid var(--line);padding-top:6px}
+.bronnen ul{margin:4px 0 0;padding-left:18px;font-size:14px}
