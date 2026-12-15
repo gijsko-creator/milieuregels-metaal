@@ -6,6 +6,7 @@ import { maakAdvies } from "@/lib/advies";
 import { regelbank } from "@/regelbank";
 import { Vragenlijst } from "./Vragenlijst";
 import { AdviesRapport } from "./AdviesRapport";
+import { AgentChat } from "./AgentChat";
 
 const OPSLAG = "mr-metaal";
 
@@ -45,6 +46,7 @@ export function RegelCheck() {
           <div id="rapport"><AdviesRapport advies={advies} bank={regelbank} /></div>
         </div>
       </main>
+      <AgentChat profiel={profiel} />
       <div className="bar">
         <span>{kort} · {advies.nu.length} gelden · {advies.straks.length} komen</span>
         <a href="#advies">Bekijk advies</a>

@@ -40,7 +40,7 @@ const GEVALLEN: Record<string, Gevallen> = {
     geldt: [{ e_kwh: 50000 }, { e_gas: 25000 }],
     geldtNiet: [{ e_kwh: 49999, e_gas: 24999 }],
   },
-  "c-cbam": { geldt: [{ i_ton: 51 }], geldtNiet: [{ i_ton: 50 }] },
+  "c-cbam": { geldt: [{ i_zelf: true, i_ton: 51 }], geldtNiet: [{ i_zelf: true, i_ton: 50 }, { i_zelf: false, i_ton: 80 }] },
   "v-opslag": { geldt: [{ o_opslag: "hoog" }], geldtNiet: [{ o_opslag: "mid" }] },
   "r-opslag": { geldt: [{ o_opslag: "mid" }], geldtNiet: [{ o_opslag: "laag" }, { o_opslag: "hoog" }] },
   "w-riool": { geldt: [{ w_water: "riool" }], geldtNiet: [{ w_water: "opp" }, { w_water: "geen" }] },
