@@ -1,7 +1,8 @@
 import type Anthropic from "@anthropic-ai/sdk";
 import { vulIn } from "@/lib/advies";
 import type { Profiel } from "@/lib/profiel";
-import { klopt } from "@/lib/voorwaarde";
+import { gebruikteFeiten, klopt } from "@/lib/voorwaarde";
+import { GETAL, JA_NEE } from "./profielTekst";
 import { regelbank } from "@/regelbank";
 
 /**
@@ -65,7 +66,10 @@ export function zoekInRegelbank(invoer: unknown, profiel: Profiel): string {
     // Met zoekterm: alle regels waarin álle zoekwoorden voorkomen (ook als ze niet gelden).
     if (woorden.length === 0 && !geldt) continue;
     if (woorden.length > 0) {
-      const hooiberg = [r.id, r.titel, r.soort, r.herkomst, r.bron.label, ...r.waarom.map((w) => w.tekst), ...r.stappen.map((s) => s.tekst)]
+      // We zoeken in de teksten van de regel, de bron, én in de vragen uit de vragenlijst waar de
+      // regel van afhangt. Zo vindt "lassen" ook de regel "Lasrook afzuigen", want die hangt af van het vinkje "Lassen".
+      const vragen = gebruikteFeiten(r.voorwaarde).map((f) => (JA_NEE as Record<string, string>)[f] ?? (GETAL as Record<string, string>)[f] ?? "");
+      const hooiberg = [r.id, r.titel, r.soort, r.herkomst, r.bron.label, r.bron.url, ...vragen, ...r.waarom.map((w) => w.tekst), ...r.stappen.map((s) => s.tekst)]
         .join(" ")
         .toLowerCase();
       if (!woorden.every((w) => hooiberg.includes(w))) continue;

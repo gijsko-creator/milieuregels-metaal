@@ -10,7 +10,7 @@ import { JA_NEE_VELDEN, GETAL_VELDEN, type Profiel } from "@/lib/profiel";
  * Het type Record<…, string> dwingt af dat élk veld een omschrijving heeft:
  * voeg je een vraag toe aan de vragenlijst en vergeet je hem hier, dan faalt `npm run typecheck`.
  */
-const JA_NEE: Record<(typeof JA_NEE_VELDEN)[number], string> = {
+export const JA_NEE: Record<(typeof JA_NEE_VELDEN)[number], string> = {
   a_versp: "Zagen, boren, frezen, draaien, slijpen, knippen of buigen",
   a_snij: "Thermisch snijden (snijbranden, plasma- of lasersnijden)",
   a_las: "Lassen",
@@ -30,7 +30,7 @@ const JA_NEE: Record<(typeof JA_NEE_VELDEN)[number], string> = {
   i_zelf: "Importeert staal of aluminium zelf van buiten de EU (staat zelf als importeur op de douaneaangifte)",
 };
 
-const GETAL: Record<(typeof GETAL_VELDEN)[number], string> = {
+export const GETAL: Record<(typeof GETAL_VELDEN)[number], string> = {
   las_kg: "Lasdraad en elektroden per jaar (kg)",
   g_vol: "Totaal volume galvanische baden (m³)",
   z_m2: "Productievloer (m²)",
